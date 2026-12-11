@@ -12,7 +12,7 @@ source:
     folder: src
 
 build:
-  number: 0
+  number: 1
 
 outputs:
 
@@ -99,6 +99,9 @@ outputs:
         - rsync  # [unix]
         # for visualisation of test output
         - jinja2
+        # for mcmeshreduce
+        - trimesh
+        - fast-simplification
         # McStasscript and jupyter support
         - mcstasscript >=0.0.94
         - jupytext

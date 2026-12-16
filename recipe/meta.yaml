@@ -133,7 +133,6 @@ outputs:
         - {{ pin_subpackage('mcstas-vis', max_pin="x.x.x") }}
         - msmpi  # [win]
         - openmpi  # [unix]
-        - ucx  # [linux]
         - gsl
         - hdf5
         - nexpy

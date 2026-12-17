@@ -1,5 +1,5 @@
 {% set version = "3.11.2" %}
-{% set build_number = 3 %}
+{% set build_number = 4 %}
 # openmpi is the default MPI: give its metapackage build the higher number
 {% set mpi_build_number = build_number + 100 if mpi == "openmpi" else build_number %}
 
@@ -63,7 +63,7 @@ outputs:
       files:
         - test_pkg.py
       requires:
-        - python
+        - python *  # a version spec keeps python from being a build variant: one data build
       commands:
         - python test_pkg.py data
 

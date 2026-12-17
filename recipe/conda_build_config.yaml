@@ -1,0 +1,4 @@
+mpi:
+  - openmpi  # [unix]
+  - mpich    # [unix]
+  - msmpi    # [win]

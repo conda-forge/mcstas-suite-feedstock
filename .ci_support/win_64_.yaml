@@ -8,5 +8,11 @@ channel_sources:
 - conda-forge
 channel_targets:
 - conda-forge main
+mpi:
+- msmpi
+mpich:
+- '4'
+openmpi:
+- '5'
 target_platform:
 - win-64

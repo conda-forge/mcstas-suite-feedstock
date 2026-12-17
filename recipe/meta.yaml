@@ -1,4 +1,7 @@
 {% set version = "3.11.2" %}
+{% set build_number = 3 %}
+# openmpi is the default MPI: give its metapackage build the higher number
+{% set mpi_build_number = build_number + 100 if mpi == "openmpi" else build_number %}
 
 package:
   name: mcstas-suite
@@ -12,7 +15,7 @@ source:
     folder: src
 
 build:
-  number: 2
+  number: {{ build_number }}
 
 outputs:
 
@@ -119,6 +122,10 @@ outputs:
         - python test_pkg.py vis
 
   - name: mcstas
+    build:
+      # one build per MPI
+      number: {{ mpi_build_number }}
+      string: mpi_{{ mpi }}_h{{ PKG_HASH }}_{{ mpi_build_number }}
     test:
       files:
         - test_pkg.py
@@ -131,8 +138,7 @@ outputs:
         - {{ pin_subpackage('mcstas-data', max_pin="x.x.x") }}
         - {{ pin_subpackage('mcstas-mcgui', max_pin="x.x.x") }}
         - {{ pin_subpackage('mcstas-vis', max_pin="x.x.x") }}
-        - msmpi  # [win]
-        - openmpi  # [unix]
+        - {{ mpi }}
         - gsl
         - hdf5
         - nexpy

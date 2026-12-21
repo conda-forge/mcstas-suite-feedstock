@@ -1,5 +1,5 @@
-{% set version = "3.11.2" %}
-{% set build_number = 4 %}
+{% set version = "3.11.3" %}
+{% set build_number = 0 %}
 # openmpi is the default MPI: give its metapackage build the higher number
 {% set mpi_build_number = build_number + 100 if mpi == "openmpi" else build_number %}
 
@@ -11,7 +11,7 @@ package:
 # curl -sL url | openssl sha256
 source:
   - url: https://github.com/mccode-dev/McCode/archive/v{{ version }}.tar.gz
-    sha256: ae41b63d26b4e29bd5713c25685837fba26bf69ac3b9d69008e63b34d45fdcf0
+    sha256: c0cc3d42506b9a661c077905e9d8913a12409646764250800b917e175040fc51
     folder: src
 
 build:
